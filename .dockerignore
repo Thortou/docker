@@ -1,0 +1,37 @@
+# Dependencies are installed inside the image, never copied in.
+node_modules
+.pnp
+.pnp.js
+
+# Build output
+dist
+build
+*.tsbuildinfo
+
+# Secrets — the container receives configuration through the environment.
+.env
+.env.local
+.env.*.local
+.env.test
+
+# VCS and planning
+.git
+.gitignore
+.github
+openspec
+*.md
+!README.md
+
+# Tests and tooling that the runtime image does not need
+tests
+coverage
+.husky
+.vscode
+.idea
+
+# Local artefacts
+*.log
+.DS_Store
+docker-compose.yml
+Dockerfile
+.dockerignore

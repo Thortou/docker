@@ -1,0 +1,51 @@
+schema: spec-driven
+
+# Project context — injected into every artifact-generation prompt.
+context: |
+  Tech stack: Bun (runtime, bundler, test runner), TypeScript (strict), Hono,
+  PostgreSQL 16, Prisma ORM, Zod, JWT via jose, Docker + Docker Compose.
+
+  Architecture: feature-based Clean Architecture. Each feature lives at
+  src/modules/<feature>/ and is split into domain / application /
+  infrastructure / presentation. Dependencies point inward only:
+  presentation -> application -> domain, and infrastructure -> domain.
+  Nothing depends on infrastructure except the module composition root
+  (src/modules/<feature>/<feature>.module.ts). Cross-cutting code lives in
+  src/shared and src/config; feature modules never import one another.
+
+  Conventions:
+  - No `any`. TypeScript strict plus noUncheckedIndexedAccess,
+    noImplicitOverride and exactOptionalPropertyTypes are all on, so optional
+    members spell out `| undefined`.
+  - Layer boundaries are enforced by no-restricted-imports in eslint.config.js,
+    not by convention — propose lint rules alongside new boundaries.
+  - Dependency injection is manual constructor injection wired in a
+    hand-written composition root. No DI container, no decorators.
+  - Domain entities own their invariants (private constructor, static create /
+    reconstitute factories) and are immutable — mutations return new instances.
+  - Persistence is reached only through a repository interface declared in
+    domain/. Prisma types never leave infrastructure/.
+  - Zod validates at the HTTP edge only; all schemas are .strict(). Application
+    DTOs are plain interfaces, never z.infer of a presentation schema.
+  - Exactly two response envelopes: { success: true, message, data } and
+    { success: false, message, errors }. Only the centralised error middleware
+    emits the failure envelope; everything else throws an AppError subclass.
+  - Controllers contain no business logic: read validated input, call one use
+    case, respond.
+  - Tests are Bun Test against in-memory repository fakes and must pass with no
+    database or Docker running.
+  - Only src/config/env.ts reads process.env; config is Zod-validated at
+    startup and fails fast listing every problem.
+
+  Domain: task management (title, description, completed, timestamps) as the
+  reference feature for an enterprise API boilerplate.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

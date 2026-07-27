@@ -1,0 +1,47 @@
+{
+  "name": "learn-docker-api",
+  "version": "1.0.0",
+  "description": "Production-ready REST API boilerplate \u2014 Bun, Hono, Prisma, feature-based Clean Architecture",
+  "type": "module",
+  "private": true,
+  "module": "src/server.ts",
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "build": "bun build src/server.ts --target=bun --outdir dist --minify --external @prisma/client",
+    "start": "bun dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "db:seed": "bun prisma/seed.ts",
+    "prepare": "husky || true"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.1",
+    "hono": "^4.7.0",
+    "jose": "^5.9.6",
+    "prisma": "^6.3.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@types/bun": "^1.2.0",
+    "eslint": "^9.19.0",
+    "eslint-config-prettier": "^10.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.22.0"
+  }
+}
